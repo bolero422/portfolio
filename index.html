@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-theme="dark">
+<html lang="ko" data-wide data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta id="meta-theme-color" name="theme-color" content="#0a0c11">
+<meta id="meta-theme-color" name="theme-color" content="#f7f5f0">
 <meta name="description" content="영상제작 PD 안혁상의 포트폴리오 — TVCF, YouTube 브랜디드, CF·공공, 방송·AI, 프로모션·메이킹, FPV 드론 27편의 작업물과 경력·역량.">
 <title>포폴</title>
 <script>
+  /* v1.07: 기본 테마는 라이트. 저장된 선택(토글로 직접 고른 경우)만 따르고, 없으면 OS 다크 설정과 무관하게 라이트로 시작 */
   (function(){
-    var t = 'dark';
+    var t = 'light';
     try { var s = sessionStorage.getItem('pd-theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
     document.documentElement.setAttribute('data-theme', t);
   })();
@@ -786,7 +787,7 @@
         <path d="M10.2 9.1l4.9 2.9-4.9 2.9z" fill="currentColor" stroke="none"/>
       </svg>
       <span class="brand-name">포폴</span>
-      <span class="ver-badge" title="현재 버전">v1.06</span>
+      <span class="ver-badge" title="현재 버전">v1.07</span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
       <a href="#capabilities">역량</a>
@@ -1581,7 +1582,7 @@
   <div class="container footer-in">
     <p class="footer-left">© 2026 안혁상 · 영상제작 PD 포트폴리오</p>
     <div class="footer-right">
-      <span class="ver-badge" title="현재 버전">v1.06</span>
+      <span class="ver-badge" title="현재 버전">v1.07</span>
       <a class="to-top" href="#top">맨 위로 ↑</a>
     </div>
   </div>
@@ -1702,6 +1703,7 @@
   }
 
   /* ── Theme toggle ────────────────────── */
+  /* v1.07: 기본값 라이트 — init 스크립트와 동일 규칙(저장된 선택이 없으면 light) */
   var themeBtn = $('#theme-toggle');
   var themeLabel = $('#theme-label');
   var metaTheme = $('#meta-theme-color');
