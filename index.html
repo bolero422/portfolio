@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta id="meta-theme-color" name="theme-color" content="#0a0c11">
 <meta name="description" content="영상제작 PD 안혁상의 포트폴리오 — TVCF, YouTube 브랜디드, CF·공공, 방송·AI, 프로모션·메이킹, FPV 드론 27편의 작업물과 경력·역량.">
-<title>안혁상 PD 포트폴리오</title>
+<title>포폴</title>
 <script>
   (function(){
     var t = 'dark';
@@ -275,6 +275,10 @@
     mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 62%, transparent 100%);
     transition: transform .42s var(--ease), filter .25s;
   }
+  /* v1.05: 다크 모드에서는 증명사진의 흰 배경을 누끼낸 컷아웃(profile-cutout.png)을 얹어 배너 위에 자연스럽게 블렌드 */
+  .profile-photo-dark{ display: none; background: transparent; }
+  html[data-theme="dark"] .profile-photo-light{ display: none; }
+  html[data-theme="dark"] .profile-photo-dark{ display: block; }
   .profile-photo-frame::after{
     content:""; position:absolute; inset:auto 0 0 0; height:34%; pointer-events:none;
     background: linear-gradient(to top, var(--banner-fade), transparent);
@@ -430,6 +434,9 @@
   .work-card[hidden]{ display: none; }
   .work-thumb{ position: relative; display: block; aspect-ratio: 16 / 9; background: var(--surface-3); overflow: hidden; }
   .work-thumb img{ width: 100%; height: 100%; object-fit: cover; transition: transform .55s var(--ease); }
+  /* v1.05: 다크 모드에서 흰 배경이 남는 썸네일이 눈부시지 않게 은은하게 톤 다운(라이트 모드는 원본 밝기 그대로) */
+  html[data-theme="dark"] .work-thumb img{ filter: brightness(.9) saturate(.95); }
+  html[data-theme="light"] .work-thumb img{ filter: none; }
   .work-card:hover .work-thumb img{ transform: scale(1.045); }
   .work-badge{
     position: absolute; top: 12px; left: 12px;
@@ -773,13 +780,13 @@
 <!-- ═══════════════ Header ═══════════════ -->
 <header class="site-header">
   <div class="container header-in">
-    <a class="brand" href="#top" aria-label="안혁상 PD 포트폴리오 — 맨 위로">
+    <a class="brand" href="#top" aria-label="포폴 — 맨 위로">
       <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="4.5" width="18" height="15" rx="3.5"/>
         <path d="M10.2 9.1l4.9 2.9-4.9 2.9z" fill="currentColor" stroke="none"/>
       </svg>
-      <span class="brand-name">안혁상 PD</span>
-      <span class="ver-badge" title="현재 버전">v1.04</span>
+      <span class="brand-name">포폴</span>
+      <span class="ver-badge" title="현재 버전">v1.05</span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
       <a href="#capabilities">역량</a>
@@ -808,7 +815,8 @@
     <div class="container">
       <div class="profile-banner">
         <button type="button" class="profile-photo-frame" id="profile-photo-btn" title="증명사진 크게 보기" aria-label="안혁상 증명사진 크게 보기">
-          <img class="profile-photo" src="images/profile.jpg" width="560" height="749" alt="영상제작 PD 안혁상 증명사진">
+          <img class="profile-photo profile-photo-light" src="images/profile.jpg" width="560" height="749" alt="영상제작 PD 안혁상 증명사진">
+          <img class="profile-photo profile-photo-dark" src="images/profile-cutout.png" width="560" height="749" alt="영상제작 PD 안혁상 증명사진">
         </button>
         <div class="profile-info">
           <div class="profile-head">
@@ -1573,7 +1581,7 @@
   <div class="container footer-in">
     <p class="footer-left">© 2026 안혁상 · 영상제작 PD 포트폴리오</p>
     <div class="footer-right">
-      <span class="ver-badge" title="현재 버전">v1.04</span>
+      <span class="ver-badge" title="현재 버전">v1.05</span>
       <a class="to-top" href="#top">맨 위로 ↑</a>
     </div>
   </div>
